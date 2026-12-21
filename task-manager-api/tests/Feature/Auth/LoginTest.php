@@ -56,7 +56,7 @@ test('should not login with invalid password', function () {
         ->assertJsonPath('message', 'Usuário ou senha incorretos!');
 });
 
-test('should not login with non-existent user', function () {
+test('should not login with non-existent user and must not reveal that the user does not exist', function () {
     $payload = [
         'email' => 'non-existent@example.com',
         'password' => 'password123',
@@ -64,9 +64,10 @@ test('should not login with non-existent user', function () {
 
     $response = postJson(route('v1.auth.login'), $payload);
 
+    // A mensagem é a mesma de senha errada, para não permitir enumeração de usuários.
     $response->assertStatus(400)
         ->assertJsonPath('success', false)
-        ->assertJsonPath('message', 'Usuário não encontrado!');
+        ->assertJsonPath('message', 'Usuário ou senha incorretos!');
 });
 
 test('should validate required fields on login', function () {
