@@ -48,3 +48,5 @@ task-manager-ui/docs/
 
 # Claude Code harness config — local only, never committed
 /.claude/
+Zone.Identifier
+*:Zone.Identifier
